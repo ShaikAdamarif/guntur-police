@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ap-police-portal
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: DB_PATH
+        value: /data/portal.db
+    disk:
+      name: portal-data
+      mountPath: /data
+      sizeGB: 1
